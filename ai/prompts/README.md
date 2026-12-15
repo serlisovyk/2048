@@ -16,4 +16,4 @@ Conventions:
 - A prompt points to the docs (`AGENTS.md`, `ai/workflow.md`, `ai/map.md`) instead of
   repeating them, so it stays short and does not drift from the rules.
 - When the workflow changes, update the prompts in the same change.
-- The Linear issue template is not a prompt — it stays in `ai/linear-task-template.md`.
+- The task template is not a prompt — it stays in `ai/task-template.md`.

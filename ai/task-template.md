@@ -1,16 +1,16 @@
-# Linear task template (2048)
+# Task template (2048)
 
-Every Linear issue for this repo follows the structure below. **The issue itself is
-written in Russian**: the title, the section headings exactly as shown, the body, and
-the checklist lines. This file explains each section in English. The `linear-tasks`
-skill uses it as the source of structure when creating issues.
+Every task for this repo follows the structure below, whatever tracker or tool holds it.
+**The task itself is written in Russian**: the title, the section headings exactly as
+shown, the body, and the checklist lines. This file explains each section in English.
 
 Drop empty or irrelevant sections — no placeholders. Sections marked _(optional)_ are
 added only when there is something to say.
 
-Issue metadata: project **2048**, the milestone matching the area of work, state
-`Todo`, type labels (`Feature` / `Improvement` / `Bug` / `UI` / `Infra` / `AI`). Use a
-"blocked by" relation only for a real technical dependency; otherwise "related".
+Task metadata: project **2048**, the stage matching the area of work, the status for
+work not started yet, and a type (`Feature` / `Improvement` / `Bug` / `UI` / `Infra` /
+`AI`). Mark another task as blocking this one only for a real technical dependency;
+otherwise link it as related.
 
 The title stays short; specifics go into the body.
 
@@ -18,7 +18,7 @@ The title stays short; specifics go into the body.
 
 ## Порядок _(optional)_
 
-Which issues (`MY-<n>`) this one comes after and why, and which issues build on it.
+Which tasks (by their id) this one comes after and why, and which tasks build on it.
 
 ## Зачем
 
@@ -43,15 +43,15 @@ does Y".
 
 ## Риски и крайние случаи _(optional)_
 
-What can break and which other issues it affects.
+What can break and which other tasks it affects.
 
 ## Вне скоупа _(optional)_
 
-What is deliberately excluded — adjacent work goes into separate issues, linked.
+What is deliberately excluded — adjacent work goes into separate tasks, linked.
 
 ## Обязательно проверить и обновить
 
-Keep the relevant lines, delete the rest. Copy them into the issue as-is:
+Keep the relevant lines, delete the rest. Copy them into the task as-is:
 
 - [ ] `ai/superpowers/` — plan (+ spec, если меняется поведение) одним коммитом до
       кода (см. `ai/workflow.md`)
@@ -66,7 +66,7 @@ Keep the relevant lines, delete the rest. Copy them into the issue as-is:
 
 ## Проверка
 
-Copy into the issue as-is:
+Copy into the task as-is:
 
 - [ ] `yarn lint`
 - [ ] `yarn format:check`

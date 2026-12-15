@@ -59,7 +59,7 @@ The parts that never bend:
 
 Prompts to start agent sessions live in `ai/prompts/` (index in
 `ai/prompts/README.md`): `orchestrator.md` runs several tasks from one session,
-`task.md` runs a single task. Linear issues follow `ai/linear-task-template.md`.
+`task.md` runs a single task. Tasks follow `ai/task-template.md`.
 
 ## Skills
 
@@ -109,7 +109,7 @@ change (`ai/rules/docs.md`).
 
 - Chat with the author in Russian.
 - Code, comments, commit messages, specs, plans, and `ai/` docs stay in English.
-- Linear issues are written in Russian, following `ai/linear-task-template.md`.
+- Tasks are written in Russian, following `ai/task-template.md`.
 
 ## Verification
 

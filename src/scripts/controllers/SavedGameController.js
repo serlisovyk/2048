@@ -4,16 +4,18 @@ export class SavedGameController {
   static #SAVE_UPGRADES = Object.freeze({})
 
   #storage
+  #upgrades
 
-  constructor({ storage }) {
+  constructor({ storage, upgrades = SavedGameController.#SAVE_UPGRADES }) {
     this.#storage = storage
+    this.#upgrades = upgrades
   }
 
   read() {
     let saved = this.#storage.getJson(STORAGE_KEYS.SAVED_GAME)
 
     while (SavedGameController.#isOlder(saved)) {
-      const upgrade = SavedGameController.#SAVE_UPGRADES[saved.version]
+      const upgrade = this.#upgrades[saved.version]
 
       if (!upgrade) return null
 

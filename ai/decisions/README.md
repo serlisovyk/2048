@@ -35,6 +35,7 @@ reverse, anything `ai/rules/` and `ai/map.md` already cover. Do not create noise
 
 - [Vanilla JavaScript, no UI framework, no TypeScript](2026-10-10-vanilla-js-no-framework.md)
 - [No automated tests](2026-10-10-no-automated-tests.md)
+- [Tests on `node:test` and happy-dom, 100% coverage of `src/scripts/`](2026-12-15-automated-tests.md)
 - [All sources in `src/`, Vite `root: 'src'`](2026-10-10-sources-in-src.md)
 - [Object-oriented architecture](2026-10-10-oop-architecture.md)
 - [Merge locally into `main`, no pull requests](2026-10-10-local-merge-without-pr.md)

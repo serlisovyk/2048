@@ -43,7 +43,8 @@ Constraints:
 - Chat with the author in Russian. Spec, plan, code, comments, and commits stay in
   English.
 - Touch only what this issue needs.
-- No tests — do not add any, do not report their absence as a gap.
+- Work test-first (`ai/rules/testing.md`): the failing test, then the code, committed
+  together; keep `yarn test:coverage` at 100%.
 - Stop at the author-approval gate (workflow step 11): do not merge, do not push
   `main`, do not mark the issue `Done`.
 - Never use `--no-verify`; the pre-commit hook must pass.

@@ -69,7 +69,7 @@ Follow `ai/workflow.md` step 13 for each approved branch, **one at a time**:
 1. Rebase the branch onto the latest `main` (resolve trivial conflicts — usually in
    the docs; send anything non-trivial back to the subagent).
 2. Fast-forward merge into `main` locally, run `yarn lint`, `yarn format:check`,
-   `yarn build` and `yarn size` on `main`, play the merged result in the browser,
+   `yarn test:coverage`, `yarn build` and `yarn size` on `main`, play the merged result in the browser,
    push `main`, check that CI is green.
 3. Move the issue to `Done` and comment with the merged commit SHAs and the author's
    decisions.

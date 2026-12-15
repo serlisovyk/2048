@@ -7,7 +7,7 @@ in `ai/`, not duplicated per tool.
 ## Project
 
 A compact 2048 browser game built with HTML, modular plain CSS, vanilla JavaScript
-(ESM), and Webpack. No UI framework, no TypeScript, no automated tests. Keep the code
+(ESM), and Webpack. No UI framework, no TypeScript; tests on `node:test` cover every script. Keep the code
 clean, practical, accessible, and proportional to the project size.
 
 - Live demo: <https://2048-xi-three.vercel.app/> (Vercel)
@@ -19,7 +19,8 @@ clean, practical, accessible, and proportional to the project size.
   deliberately does **not** have. Read it before exploring the code from scratch.
 - The rules of the area you touch, in `ai/rules/`: `oop.md` and `architecture.md` for
   scripts, `style.md` for HTML, CSS and JavaScript, `assets-performance.md` for assets and
-  metadata, `scope.md` for what not to add without an explicit request.
+  metadata, `testing.md` for tests and the test-first way of working, `scope.md` for what
+  not to add without an explicit request.
 - `ai/rules/definition-of-done.md` — the gate before a change is handed over;
   `ai/rules/docs.md` — one fact one home, size limits, no history in docs.
 - `README.md` — setup, scripts, features.
@@ -52,7 +53,9 @@ The parts that never bend:
 - Merges happen locally into `main`, then `main` is pushed. No pull requests, and never
   a force-push of `main`.
 - Never bypass the pre-commit hook (`--no-verify`).
-- No automated tests — do not add them unless explicitly asked.
+- **TDD**: the test is written first and seen failing, then committed together with the
+  code that passes it; a bug starts with a test that reproduces it (`ai/rules/testing.md`).
+  `yarn test:coverage` stays at 100%.
 
 Prompts to start agent sessions live in `ai/prompts/` (index in
 `ai/prompts/README.md`): `orchestrator.md` runs several tasks from one session,
@@ -93,8 +96,10 @@ change (`ai/rules/docs.md`).
   modular plain CSS imported from `src/styles/main.css`, and JavaScript ESM (ES classes,
   OOP)
 - Sources: everything in `src/` (`index.html`, `favicon.svg`, `fonts/`, `scripts/`,
-  `styles/`); files that need an unhashed URL in `public/`; output in `dist/`
-- CI: GitHub Actions runs lint, format check, build, and size check on every push —
+  `styles/`); files that need an unhashed URL in `public/`; tests in `tests/`; output in
+  `dist/`
+- CI: GitHub Actions runs lint, format check, tests with the coverage gate, build, and size
+  check on every push —
   a post-push signal; a red `main` is fixed right away
 - Formatting: Prettier (`.prettierrc`, `yarn format`). Linting: ESLint 10 flat config
   (`eslint.config.js`), including rules that enforce `ai/rules/oop.md`
@@ -113,6 +118,7 @@ Run before handing over any change:
 ```bash
 yarn lint
 yarn format:check
+yarn test:coverage
 yarn build
 yarn size
 ```

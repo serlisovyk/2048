@@ -42,8 +42,9 @@ reads or writes persisted data.
    because the game reads the one and counts into the other.
 4. Put every new shared value in `constants.js`; CSS gets a number from JS as a custom
    property set by the owning view.
-5. Verify per `ai/rules/definition-of-done.md`, and play the feature on desktop and at
-   mobile width.
+5. Test first (`ai/rules/testing.md`): each touched class in `tests/<layer>/<Class>.test.js`, new
+   wiring in `tests/main.test.js`. Verify per `ai/rules/definition-of-done.md`, and play the
+   feature on desktop and at mobile width.
 
 ## Recipes
 

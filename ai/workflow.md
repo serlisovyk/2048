@@ -62,12 +62,15 @@ you change.
 
 ## 6. Implement
 
+- **Test first** (`ai/rules/testing.md`): write the failing test, run it and see it fail
+  for the right reason, then the code that passes it, committed together (`feat:`, `fix:`),
+  then the refactor with the tests green. A bug starts with a test that reproduces it.
 - Follow the plan; commit in logical units, not one giant snapshot. Inspect `git status`
   and `git diff` before each commit.
 - Every commit goes through the pre-commit hook (lint-staged: ESLint + Prettier on
   staged files). Never bypass it with `--no-verify`; fix what it reports.
 - Conventional Commit messages in English (`feat:`, `fix:`, `refactor:`, `docs:`,
-  `chore:`, `style:`, `build:`, `ci:`) — specific, never `update` or `changes`.
+  `test:`, `chore:`, `style:`, `build:`, `ci:`) — specific, never `update` or `changes`.
 - Use the matching skill instead of improvising a pattern that already exists.
 - If reality diverges from the plan, update the plan file in the same change.
 
@@ -85,15 +88,15 @@ Only what the change made wrong, within the limits of `ai/rules/docs.md`:
 
 ## 8. Verify
 
-- The four checks in `AGENTS.md` (Verification); `yarn size` needs a fresh `yarn build`.
+- The five checks in `AGENTS.md` (Verification); `yarn size` needs a fresh `yarn build`.
 - Play a code or UI change in `yarn dev`: desktop (keyboard, mouse) and mobile width
   (swipes). Check `prefers-reduced-motion` for anything animated. A green build does not
   prove a UI change works.
 - For changes that can affect the build or deployment (build config, file moves),
   push the branch so Vercel builds a preview deployment, and check the preview
   before merging. No pull request is needed for that.
-- No automated tests exist. Do not add them, and do not report their absence as a
-  gap.
+- `yarn test:coverage` stays at 100%: new or changed code got its tests first, in the same
+  change.
 
 ## 9. Definition of Done gate
 
@@ -134,7 +137,7 @@ git switch my-<n>-<slug>
 git rebase main            # re-run the checks if the rebase brought in new commits
 git switch main
 git merge --ff-only my-<n>-<slug>
-yarn lint && yarn format:check && yarn build && yarn size
+yarn lint && yarn format:check && yarn test:coverage && yarn build && yarn size
 git push origin main
 git branch -d my-<n>-<slug>
 ```

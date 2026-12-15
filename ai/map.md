@@ -16,7 +16,9 @@ Update it when a file, class, storage key or script is added, renamed or removed
 - `vercel.json` — the pinned Vercel build. `eslint.config.js` — flat config; also enforces `ai/rules/oop.md`.
 - `.prettierrc` — Prettier options. `.lintstagedrc.json` + `.husky/pre-commit` — ESLint and Prettier on staged files.
 - `.size-limit.json` — the budgets: gzip for the JS and CSS bundles, raw bytes for the font.
-- `.github/workflows/ci.yml` — CI on every push: lint, format check, build, size.
+- `.github/workflows/ci.yml` — CI on every push: lint, format check, tests with the coverage gate, build, size.
+- `tests/` — `node:test` tests mirroring `src/scripts/` (`tests/game/Board.test.js`), `main.test.js` for the wiring,
+  `run.js` (runner options, coverage gate), `support/` (setup and shared helpers); rules: `ai/rules/testing.md`.
 - `package.json` — scripts (`preview` is `sirv dist`), dev dependencies, `engines.node` (ESLint 10's range; yarn 1 refuses to install outside it).
 - `AGENTS.md` — the entry point for agents; `ai/` — agent docs (rules, skills, decisions, prompts).
 - `ai/superpowers/` — the archive of past plans and specs: read only the plan or spec of the feature you change.
@@ -112,7 +114,7 @@ Vercel Git integration: `main` is production (<https://2048-xi-three.vercel.app/
 
 ## Not in this project
 
-- No UI framework, TypeScript, CSS preprocessor or automated tests: decisions `vanilla-js-no-framework`, `no-automated-tests`.
+- No UI framework, TypeScript or CSS preprocessor: decision `vanilla-js-no-framework`.
 - No pull requests: work merges locally (decision `local-merge-without-pr`).
 - No backend, analytics, third-party runtime scripts or font CDN: `ai/rules/scope.md`.
 - No undo, seeded random, move history (the move count is not a history), PWA or releases: decision `rejected-features`.

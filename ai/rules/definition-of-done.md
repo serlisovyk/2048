@@ -37,12 +37,13 @@ change over for approval.
 
 ## Verification
 
-- `yarn lint`, `yarn format:check`, `yarn build` and `yarn size` all pass (`yarn format`
+- `yarn lint`, `yarn format:check`, `yarn test:coverage`, `yarn build` and `yarn size` all pass (`yarn format`
   applies Prettier).
 - A change to code or UI was played in the browser on desktop and at mobile width, not
   just built.
 - Reported: what changed, which commands were run, whether they passed, and anything
   that could not be verified. Never claim the project builds or formats correctly
   unless the command was run and passed.
-- No automated test suite exists — do not add one unless explicitly asked, and do not
-  report its absence as a gap.
+- The change was test-driven (`ai/rules/testing.md`): its test was written first, seen failing and
+  committed with its code; a bug fix started with a test that reproduces the bug. Coverage of
+  `src/scripts/` stays at 100% of lines, branches and functions.

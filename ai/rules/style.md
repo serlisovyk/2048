@@ -3,7 +3,7 @@
 ## General
 
 - Prefer readable HTML, CSS, and JavaScript over clever tricks.
-- **No comments in `src/`** (HTML, CSS, JavaScript), `webpack/` or the root configs. Names and structure say
+- **No comments in `src/`** (HTML, CSS, JavaScript), `tests/`, `webpack/` or the root configs. Names and structure say
   what the code does; a durable "why" goes to a rule, a skill or a decision record (`ai/rules/docs.md`).
 - Use existing naming and spacing patterns before introducing new ones.
 
@@ -134,7 +134,8 @@
 
 ## JavaScript
 
-- Follow `ai/rules/oop.md` (ES classes, layers, constructor injection). Imports include the `.js` extension.
+- Follow `ai/rules/oop.md` (ES classes, layers, constructor injection). Imports include the `.js` extension
+  and form one block with no blank lines (only `main.js` sets its CSS import apart).
 - Keep game logic simple and event-driven.
 - An empty `catch {}` fails ESLint `no-empty` (comments are gone): let it return a fallback.
 - **A clean `return`:** a name, a literal, one call or a boolean of names (`return isNewBest || isOver`). A
@@ -145,7 +146,10 @@
 - **Early `return`** instead of `if` / `else` when a branch ends the method.
 - **Handlers.** A private arrow-function field only for a function that is both added and removed; any other
   handler is a private method called from an inline arrow: `addEventListener('click', () => this.#handleClick())`.
-- **Blank lines group steps** (guards, work, result). A guard block of one or two lines has none inside it.
+- **Blank lines group steps** (guards, work, result; in a test hook: reset, collaborators, the subject). A guard
+  block of one or two lines has none inside it.
+- **Arrows:** one statement is a one-line arrow (`beforeEach(() => localStorage.clear())`); a declared arrow whose
+  body does not fit on its first line gets a `{}` body.
 - **Parameter names say what they are** (`isConfirmed`, `spawnedTiles`, `size`), not a bare `result` or `x`.
 
 ## Formatting

@@ -70,9 +70,10 @@ Copy into the issue as-is:
 
 - [ ] `yarn lint`
 - [ ] `yarn format:check`
+- [ ] `yarn test:coverage` — 100%
 - [ ] `yarn build` + `yarn size`
 - [ ] Прогнано руками в `yarn dev`: десктоп (клавиатура, мышь) и мобильная ширина
       (свайпы)
 
-The project has no automated tests — verification is lint, formatting, the build,
+Verification is lint, formatting, the tests with the 100% coverage gate, the build,
 the bundle size check, and playing the game in the browser.

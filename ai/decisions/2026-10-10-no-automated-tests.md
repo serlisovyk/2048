@@ -1,6 +1,6 @@
 # No automated tests
 
-Date: 2026-10-10 · Status: accepted
+Date: 2026-10-10 · Status: superseded by `2026-12-15-automated-tests.md`
 
 ## Context
 

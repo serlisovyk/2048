@@ -41,6 +41,8 @@ The classic 2048 puzzle as a compact static web game, written without a UI frame
 - Husky
 - lint-staged
 - size-limit
+- node:test
+- happy-dom
 - GitHub Actions
 - Vercel
 - Yarn
@@ -73,6 +75,7 @@ src/
     controls.css         Buttons, segmented control, toolbar, icon buttons
     animations.css       Every @keyframes
     motion.css           Reduced-motion overrides
+tests/                   node:test tests mirroring src/scripts/, run.js (runner options), support/ (setup, helpers)
 public/                  Files with an unhashed URL, copied as they are: link preview image, robots.txt, llms.txt
 webpack/                 Webpack config in parts: paths, browser targets, loaders, plugins
 assets/                  The gameplay GIF shown above
@@ -117,6 +120,12 @@ Format the code with Prettier (`yarn format:check` only checks):
 yarn format
 ```
 
+Run the tests (`yarn test:coverage` also fails below 100% coverage of `src/scripts/`):
+
+```bash
+yarn test
+```
+
 Check the bundle sizes against their budgets (run `yarn build` first):
 
 ```bash
@@ -125,7 +134,7 @@ yarn size
 
 ## 🔄 CI
 
-Every push runs lint, the format check, the build and the size budgets from [`.size-limit.json`](.size-limit.json) on GitHub Actions.
+Every push runs lint, the format check, the tests with the 100% coverage gate, the build and the size budgets from [`.size-limit.json`](.size-limit.json) on GitHub Actions.
 The pre-commit hook runs ESLint and Prettier on the staged files through Husky and lint-staged.
 `main` is deployed to Vercel, and other branches get preview deployments.
 
@@ -135,7 +144,7 @@ The pre-commit hook runs ESLint and Prettier on the staged files through Husky a
 - Tiles are elements over a background grid, animated from the move result the model reports ([decision](ai/decisions/2026-10-10-tiles-over-the-grid.md))
 - Modals are native `<dialog>` elements, with one shared confirmation that answers a Promise ([decision](ai/decisions/2026-10-10-native-dialog.md))
 - Colours are tokens, and the theme is `data-theme`, set by a head script before the first paint ([decision](ai/decisions/2026-10-10-theme-tokens-and-head-script.md))
-- No UI framework and no automated tests, by design ([decisions](ai/decisions/README.md))
+- No UI framework; every script is covered by tests on `node:test` and happy-dom ([decision](ai/decisions/2026-12-15-automated-tests.md))
 
 ## 🤖 AI Workflow
 

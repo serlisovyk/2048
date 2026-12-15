@@ -12,7 +12,7 @@ Self-review pass before handing over any non-trivial change, per `ai/workflow.md
 ## Checklist
 
 Walk the diff against `ai/rules/definition-of-done.md` and the rules of the areas it
-touches (`oop`, `architecture`, `style`, `assets-performance`, `scope`). Then check what
+touches (`oop`, `architecture`, `style`, `assets-performance`, `testing`, `scope`). Then check what
 the rules do not cover:
 
 - **Gameplay**: moves, merges (no double merge in one move), scoring, spawning, win at the

@@ -14,10 +14,11 @@ larger application template.
 - Analytics scripts
 - Authentication
 - Server state libraries
-- Test frameworks or automated tests
+- A test framework other than `node:test`, or a browser test runner
 
 Tooling that **is** in scope, and already in the repo: ESLint, a Husky + lint-staged
-pre-commit hook, and GitHub Actions CI with a bundle size check.
+pre-commit hook, GitHub Actions CI with a bundle size check, and tests on `node:test` with
+happy-dom and a 100% coverage gate.
 
 Features the author already rejected are listed in
 `ai/decisions/2026-10-10-rejected-features.md` — do not propose them again.

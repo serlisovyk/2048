@@ -84,7 +84,7 @@ ai/                      Agent docs: repo map, rules, decisions, skills, prompts
 
 ## 🚀 Scripts
 
-Install dependencies, which also installs the pre-commit hook (needs Node.js 20.19+, 22.13+ or 24+, and Yarn 1):
+Install dependencies, which also installs the pre-commit hook (needs Node.js 22.13+ or 24+, and Yarn 1):
 
 ```bash
 yarn install

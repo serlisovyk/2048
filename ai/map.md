@@ -19,7 +19,7 @@ Update it when a file, class, storage key or script is added, renamed or removed
 - `.github/workflows/ci.yml` — CI on every push: lint, format check, tests with the coverage gate, build, size.
 - `tests/` — `node:test` tests mirroring `src/scripts/` (`tests/game/Board.test.js`), `main.test.js` for the wiring,
   `run.js` (runner options, coverage gate), `support/` (setup and shared helpers); rules: `ai/rules/testing.md`.
-- `package.json` — scripts (`preview` is `sirv dist`), dev dependencies, `engines.node` (ESLint 10's range; yarn 1 refuses to install outside it).
+- `package.json` — scripts (`preview` is `sirv dist`), dev dependencies, `engines.node` (Node 22.13+ or 24+, for ESLint 10 and `node:test`).
 - `AGENTS.md` — the entry point for agents; `ai/` — agent docs (rules, skills, decisions, prompts).
 - `ai/superpowers/` — the archive of past plans and specs: read only the plan or spec of the feature you change.
 

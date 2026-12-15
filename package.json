@@ -6,7 +6,7 @@
   "description": "2048 browser game built with HTML, CSS, vanilla JavaScript, and Webpack.",
   "type": "module",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": "^22.13.0 || >=24"
   },
   "scripts": {
     "dev": "webpack serve --mode development",

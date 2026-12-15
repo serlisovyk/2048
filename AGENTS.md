@@ -32,7 +32,7 @@ clean, practical, accessible, and proportional to the project size.
 `ai/decisions/` records durable decisions and **why** they were made. Start from its
 `README.md` index and read the records of what you touch, before proposing to change or
 "restore" anything — rules say what to do now, decisions say why. Reversing one means a
-new dated record, not editing the old one.
+new dated record; the one it replaces is deleted, never edited.
 
 Propose a new record, without being asked, when a decision meets the criteria in that
 `README.md`.

@@ -1,6 +1,6 @@
 # A missing path answers 404 with the game page through the `vercel.json` routes
 
-Date: 2026-10-15 · Status: accepted · Supersedes `2026-10-15-404-is-the-game-page.md`
+Date: 2026-10-15 · Status: accepted
 
 ## Context
 

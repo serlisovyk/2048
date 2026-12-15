@@ -1,6 +1,6 @@
 # The theme head script is inlined into `<head>` by a plugin on `html-webpack-plugin`
 
-Date: 2026-10-14 · Status: accepted · Supersedes `2026-10-14-theme-head-script-vite-plugin.md`
+Date: 2026-10-14 · Status: accepted
 
 ## Context
 

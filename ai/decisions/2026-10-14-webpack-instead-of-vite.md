@@ -1,7 +1,6 @@
 # Webpack 5 instead of Vite as the build tool
 
-Date: 2026-10-14 · Status: accepted · Supersedes `2026-10-10-no-legacy-plugin.md`,
-`2026-10-10-sources-in-src.md` and `2026-10-14-no-browserslist.md`
+Date: 2026-10-14 · Status: accepted
 
 ## Context
 

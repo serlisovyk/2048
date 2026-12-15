@@ -15,8 +15,7 @@ uploaded by hand.
 - **`public/og-image.png`, 1200×630**, served at `https://2048-xi-three.vercel.app/og-image.png`.
   It lives in `public/` because that folder is copied unhashed to the root of `dist/`; a
   hashed file in `assets/` would change its URL at every build and the crawlers' caches
-  would hold a dead link (`2026-10-10-sources-in-src.md` already planned `public/` for
-  exactly this; it is created now). The favicon stays next to `index.html`.
+  would hold a dead link. The favicon stays next to `index.html`.
 - **Meta tags with absolute URLs:** `og:url`, `og:image`, `og:image:type`, `og:image:width`,
   `og:image:height`, `og:image:alt`, `twitter:card` = `summary_large_image`. No
   `twitter:image` (X reads `og:image` when it is missing), no `twitter:title` or

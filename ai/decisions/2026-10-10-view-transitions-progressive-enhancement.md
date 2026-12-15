@@ -6,8 +6,8 @@ Date: 2026-10-10 · Status: accepted
 
 The theme switch (MY-123) should look good: the new theme spreads from the toggle button as a
 circle. The platform tool for that is `document.startViewTransition`. Same-document View
-Transitions are newer than the "widely available" baseline that Vite's default build target
-stands for (`2026-10-10-no-legacy-plugin.md`), so the game cannot assume them, and
+Transitions are newer than the "widely available" browser baseline, so the game cannot assume
+them, and
 `prefers-reduced-motion` must still get the switch without any motion.
 
 ## Decision

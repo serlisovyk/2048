@@ -1,6 +1,6 @@
 # The Vercel build is pinned in `vercel.json`
 
-Date: 2026-10-14 · Status: accepted · Supersedes `2026-10-10-vercel-deploy.md`
+Date: 2026-10-14 · Status: accepted
 
 ## Context
 

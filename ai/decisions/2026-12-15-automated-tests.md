@@ -4,7 +4,7 @@ Date: 2026-12-15 · Status: accepted
 
 ## Context
 
-`2026-10-10-no-automated-tests.md` kept the project without tests. The author reversed it: the repo is
+An earlier decision kept the project without tests. The author reversed it: the repo is
 a portfolio piece, and the merge rules, saves, controllers and views were only checked by hand.
 
 ## Decision

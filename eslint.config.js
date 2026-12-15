@@ -59,5 +59,14 @@ export default defineConfig([
       globals: globals.node,
     },
   },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+    rules: {
+      'no-restricted-properties': 'off',
+    },
+  },
   prettier,
 ])

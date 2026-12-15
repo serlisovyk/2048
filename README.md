@@ -148,16 +148,13 @@ The pre-commit hook runs ESLint and Prettier on the staged files through Husky a
 
 ## 🤖 AI Workflow
 
-The game is built and maintained by AI agents (Claude Code) under the author's review. Everything they need lives in the repo, written for any agent rather than one tool:
+I design the game, plan each task, review every change and decide what ships; Claude Code is the coding assistant I work with. The process lives in the repo:
 
-| Part                                      | What it gives an agent                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------- |
-| [`AGENTS.md`](AGENTS.md)                  | The entry point: project defaults and the rules that never bend           |
-| [`ai/map.md`](ai/map.md)                  | Where every file, class and storage key lives                             |
-| [`ai/rules/`](ai/rules)                   | How to write the code and the docs, and the Definition of Done            |
-| [`ai/decisions/`](ai/decisions/README.md) | Why things are the way they are, so nothing settled gets "fixed" back     |
-| [`ai/skills/`](ai/skills/README.md)       | Playbooks: adding a feature, self-review, remaking the link preview       |
-| [`ai/prompts/`](ai/prompts/README.md)     | Session prompts: one task, or an orchestrator running several in parallel |
-| [`ai/superpowers/`](ai/superpowers)       | The plan (and spec) of every past task                                    |
+| Part                                      | What it holds                                                 |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                  | The project rules and the steps that never bend               |
+| [`ai/workflow.md`](ai/workflow.md)        | How a task goes from an issue to `main`                       |
+| [`ai/rules/`](ai/rules)                   | How the code, the tests (test-first) and the docs are written |
+| [`ai/decisions/`](ai/decisions/README.md) | Why things are the way they are                               |
 
-Every change follows [one workflow](ai/workflow.md): a Linear issue → a plan → the code on its own branch → checks and a run in the browser → self-review → the author's approval → a local merge into `main`.
+Every change goes the same way: an issue → a plan → test-first code on its own branch → checks, a run in the browser and a self-review → my review and approval → a local merge into `main`.

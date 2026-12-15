@@ -35,21 +35,18 @@ reads or writes persisted data.
      (`ai/decisions/2026-10-13-statistics.md`).
    - **Styles**: the CSS file that owns that responsibility (`ai/map.md`), keyframes in
      `animations.css`, reduced motion in `motion.css`. Colours, sizes, tiles, fonts and focus
-     follow `ai/rules/style.md`: any new colour is a token, sizes come from the scales, text
-     inherits the font from `body`.
+     follow `ai/rules/style.md`.
 3. Wire new objects in `main.js` only: the one place that queries the DOM and calls `new`.
    Its `start()` order is part of the design: the settings and the statistics load first,
    because the game reads the one and counts into the other.
-4. Put every new shared value in `constants.js`; CSS gets a number from JS as a custom
-   property set by the owning view.
+4. Put every new shared value in `constants.js` (CSS reads it per `ai/rules/style.md`).
 5. Test first (`ai/rules/testing.md`): each touched class in `tests/<layer>/<Class>.test.js`, new
    wiring in `tests/main.test.js`. Verify per `ai/rules/definition-of-done.md`, and play the
    feature on desktop and at mobile width.
 
 ## Recipes
 
-**Dialog** — native `<dialog>` + `showModal()`: the top layer, the inert page, the `Tab`
-trap, `::backdrop` and `cancel` on `Escape` come free (`ai/decisions/2026-10-10-native-dialog.md`).
+**Dialog** — native `<dialog>` + `showModal()` (`ai/decisions/2026-10-10-native-dialog.md`).
 
 - Markup in `index.html`: `<dialog class="…" aria-labelledby="…">` with a heading and real
   buttons (`.button`, `.button-outline` for a secondary one, plus a hook class for `main.js`);
@@ -67,10 +64,9 @@ trap, `::backdrop` and `cancel` on `Escape` come free (`ai/decisions/2026-10-10-
 - The controller decides when to open which dialog; the model only reports (`hasJustWon`,
   `isOver`). The view writes what a dialog says about the game into its `[data-summary]`
   elements: the markup holds labels, no number.
-- CSS (`overlays.css`): the `dialog` rule is every dialog's look (`display` only on
-  `&[open]`, `margin: auto`, the dimming on `&::backdrop`); its own class adds only what
-  differs (background, a shadow colour). `::backdrop` is in the reduced-motion selector in
-  `motion.css`: `*` misses it.
+- CSS (`overlays.css`, `ai/rules/style.md`): `display` only on `&[open]`, `margin: auto`, the
+  dimming on `&::backdrop`. `::backdrop` is in the reduced-motion selector in `motion.css`: `*`
+  misses it.
 
 **Confirmation** ("are you sure?" before something hard to undo) — do not write another
 dialog: `ConfirmDialogView.ask({ title, message, confirmLabel })` returns a `Promise<boolean>`
@@ -129,28 +125,24 @@ data plus a section of the existing dialog
 
 **Controls** — real `<button>`s with an accessible name (`ai/rules/style.md`).
 
-- A link out of the page (`.github-link`) has a row of its own, not a toolbar button, and
-  comes last in the DOM, shown first by `order`; text that comes from code (the footer's year)
+- A link out of the page (`.github-link`) has a row of its own, not a toolbar button; text that comes from code (the footer's year)
   is written by a view (`FooterView`) (`ai/decisions/2026-10-13-footer-and-github-link.md`,
   `ai/decisions/2026-10-14-github-link-after-the-game.md`).
 - A header action (the theme toggle, the settings button) is a `.toolbar-button` in
-  `.toolbar`: copy the `New game` button, give it an inline SVG icon (24px), an `aria-label`
-  and a `title` with the same text, a hook class for its view and a one-method view class
+  `.toolbar`: copy the `New game` button, give it an inline SVG icon and its name
+  (`ai/rules/style.md`), a hook class for its view and a one-method view class
   (`NewGameView`). No CSS, unless the icon depends on a state (the theme toggle shows one of
   two by `data-theme`). Three buttons fit at 320px, a fourth does not
   (`ai/decisions/2026-10-10-header-toolbar.md`).
-- A value that changes during play and that a screen-reader user needs gets a live region
-  owned by its view (`ScoreView`), updated after a debounce; something that must be heard but
-  is not the value (the `New record!` badge) rides on that announcement (`ai/rules/style.md`,
-  `ai/decisions/2026-10-10-new-record-badge.md`). A fact about the current game that depends
+- A live region belongs to the view of its value (`ScoreView`), as `ai/rules/style.md` says
+  (`ai/decisions/2026-10-10-new-record-badge.md`). A fact about the current game that depends
   on the high score is controller state (`HighScoreController`), derived on restore.
 
 **Animation** — respect `prefers-reduced-motion` and never let an animation swallow or
 reorder player input (`ai/rules/style.md`).
 
-- A transient element a view creates (the score pop) is `aria-hidden` and floats out of the
-  layout, so it never shifts what is around it or covers a button; a newer one replaces the
-  one still in the air (`ai/decisions/2026-10-10-score-pop.md`).
+- A transient element a view creates (the score pop) follows `ai/rules/style.md`; a newer one
+  replaces the one still in the air (`ai/decisions/2026-10-10-score-pop.md`).
 - A flourish that needs a newer browser API (the theme reveal, a View Transition) is a
   progressive enhancement: feature-detect it in the view, skip it under reduced motion in
   JS, keep the instant path as the base, keep its coordinates as custom properties, and

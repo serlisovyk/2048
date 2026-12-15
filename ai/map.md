@@ -82,7 +82,8 @@ Controllers (`controllers/`) — one role each: use cases and flow state:
 
 ## `src/index.html`
 
-- Head: metadata (two `theme-color` metas, Open Graph, Twitter), the theme script (injected by a plugin), favicon, font preload; the entry script is injected by the build.
+- Head: metadata (two `theme-color` metas, Open Graph, Twitter), favicon, font preload.
+- The build injects the theme script into the head (a plugin) and the entry script.
 - Body: `.game-layout` (`.game-header`, `.game-container`, `.site-footer`), then `.github-link`: last in the DOM, the top row by `order`.
 - Four modal `<dialog>`s: win (`.win-overlay`), game over (`.game-over`), the confirmation (`.confirm-dialog`) and the settings (`.settings-dialog`).
 - The header and footer are as wide as the board, beside it on a short landscape window: `header-toolbar`, `board-fits-the-window`.
@@ -110,7 +111,8 @@ Formats and versions: the code (`SAVED_GAME_VERSION`, `SETTINGS_VERSION`, `STATI
 
 ## Deployment
 
-Vercel Git integration: `main` is production (<https://2048-xi-three.vercel.app/>), other pushed branches get previews. The build is pinned in `vercel.json`: `yarn build`, output `dist/`.
+Vercel Git integration: `main` is production, other pushed branches get previews.
+The build is pinned in `vercel.json`: `yarn build`, output `dist/`.
 
 ## Not in this project
 
